@@ -1,0 +1,6 @@
+{
+  "name": "ALAMUDIN APSS OFFICE",
+  "description": "Satu Platform untuk Semua Kebutuhan Pekerjaan dan Tugas — Pengolahan PDF, Excel, Word, PowerPoint, Gambar, Administrasi Kantor, Tugas Kampus, dan Asisten AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
