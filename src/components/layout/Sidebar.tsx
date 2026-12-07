@@ -1,3 +1,4 @@
+import { MODULE_COLORS } from '../../data/moduleColors';
 import avatarImg from '../../assets/images/avatar_alamudin_user_1796359079830.jpg';
 import React from 'react';
 import {
@@ -123,14 +124,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     }}
                     className={`flex w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-medium transition-colors ${
                       active
-                        ? 'bg-[#0B1F3A] text-white dark:bg-indigo-600'
+                        ? `${MODULE_COLORS[item.id as keyof typeof MODULE_COLORS]?.active ?? 'bg-indigo-600'} text-white`
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <Icon
                         className={`h-4 w-4 shrink-0 ${
-                          active ? 'text-indigo-200 dark:text-white' : 'text-slate-400 dark:text-slate-500'
+                          active ? 'text-white' : MODULE_COLORS[item.id as keyof typeof MODULE_COLORS]?.icon ?? 'text-slate-400 dark:text-slate-500'
                         }`}
                       />
                       <span className="truncate">{item.title}</span>

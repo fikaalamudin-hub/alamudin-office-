@@ -16,6 +16,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { MODULE_LABELS, TOOLS_CATALOG } from '../../data/toolsCatalog';
+import { MODULE_COLORS } from '../../data/moduleColors';
 import { base64ToBlob, downloadBlob } from '../../services/documentGenerators';
 import { formatBytes } from '../../services/storageService';
 import { HistoryRecord, ModuleId, UserPreferences } from '../../types/office';
@@ -330,19 +331,21 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {CATEGORY_CARDS.map((card) => {
             const Icon = card.icon;
+            const color = MODULE_COLORS[card.id];
             return (
               <button
                 key={card.id}
                 type="button"
                 onClick={() => onSelectModule(card.id)}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-indigo-500/60 hover:bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/50 dark:hover:bg-slate-800/50"
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${color.hoverBorder}`}
               >
+                <span className={`absolute inset-x-0 top-0 h-1 ${color.bar}`} aria-hidden="true" />
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A]/5 text-[#0B1F3A] group-hover:bg-[#0B1F3A] group-hover:text-white transition-colors dark:bg-indigo-950/60 dark:text-indigo-400 dark:group-hover:bg-indigo-600 dark:group-hover:text-white">
+                    <div className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${color.tile}`}>
                       <Icon className="h-5 w-5" />
                     </div>
-                    <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600 dark:text-slate-600 dark:group-hover:text-indigo-400" />
+                    <ArrowRight className={`h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 dark:text-slate-600 ${color.arrow}`} />
                   </div>
                   <h3 className="mt-4 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
                     {card.title}
