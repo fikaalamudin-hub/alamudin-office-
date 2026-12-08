@@ -24,6 +24,9 @@ jobs:
           node-version: 22
       - run: npm install --legacy-peer-deps
       - run: npm run build
+        env:
+          # Opsional: isi variabel repo VITE_API_BASE dengan alamat Render agar AI jalan di GitHub Pages
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
