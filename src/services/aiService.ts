@@ -1,7 +1,10 @@
 import { AiModelId } from '../types/office';
 
+// Alamat server AI. Kosong = server yang sama (Render). Isi VITE_API_BASE jika tampilan di GitHub Pages.
+const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) ?? '').replace(/\/$/, '');
+
 async function postJson<T>(url: string, body: Record<string, unknown>): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(API_BASE + url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -10,7 +13,7 @@ async function postJson<T>(url: string, body: Record<string, unknown>): Promise<
   try {
     data = (await res.json()) as T & { error?: string };
   } catch {
-    throw new Error('Fitur AI membutuhkan server dan belum aktif pada versi GitHub Pages ini. Alat PDF, Word, Excel, PowerPoint dan gambar tetap dapat dipakai.');
+    throw new Error('Fitur AI membutuhkan server AI yang belum terhubung (lihat PANDUAN-RENDER.txt). Alat PDF, Word, Excel, PowerPoint dan gambar tetap dapat dipakai.');
   }
   if (!res.ok) {
     throw new Error(data.error || `Permintaan gagal (${res.status})`);

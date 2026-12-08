@@ -67,6 +67,16 @@ async function startServer() {
     next();
   });
 
+  // CORS opsional: izinkan tampilan di GitHub Pages memanggil server ini.
+  // Atur ALLOWED_ORIGIN (mis. https://username.github.io) di Render; kosong = izinkan semua.
+  app.use('/api', (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGIN || '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
