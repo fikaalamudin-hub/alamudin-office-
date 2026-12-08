@@ -3,6 +3,7 @@ import { User } from 'firebase/auth';
 import { ArrowRight, CheckCircle2, Info, Search, X, AlertCircle } from 'lucide-react';
 import { DrivePickerModal } from './components/common/DrivePickerModal';
 import { PinLockScreen } from './components/common/PinLockScreen';
+import { BottomNav } from './components/layout/BottomNav';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader } from './components/layout/TopHeader';
 import { AiDocumentAnalyzer } from './components/modules/AiDocumentAnalyzer';
@@ -134,7 +135,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen bg-gradient-to-b from-indigo-50 via-slate-50 to-slate-50 text-slate-900 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950 dark:text-slate-100">
       <Sidebar
         activeModule={activeModule}
         onSelectModule={setActiveModule}
@@ -155,7 +156,7 @@ export default function App() {
           onSelectModule={setActiveModule}
         />
 
-        <main className="mx-auto w-full max-w-[1360px] flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-[1360px] flex-1 p-4 pb-28 sm:p-6 sm:pb-28 lg:p-8">
           {activeModule === 'dashboard' && (
             <DashboardHome
               preferences={preferences}
@@ -284,6 +285,12 @@ export default function App() {
         </main>
       </div>
 
+      <BottomNav
+        activeModule={activeModule}
+        onSelectModule={setActiveModule}
+        onOpenMenu={() => setMobileMenuOpen(true)}
+      />
+
       {/* Drive File Picker Modal */}
       <DrivePickerModal
         open={drivePickerOpen}
@@ -313,7 +320,7 @@ export default function App() {
           onClick={() => setSearchModalOpen(false)}
         >
           <div
-            className="w-full max-w-xl rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900"
+            className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
@@ -367,7 +374,7 @@ export default function App() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`flex items-start gap-3 rounded-xl border p-3.5 shadow-lg ${
+            className={`flex items-start gap-3 rounded-2xl border p-3.5 shadow-lg ${
               toast.type === 'error'
                 ? 'border-red-200 bg-white text-red-900 dark:border-red-900/60 dark:bg-slate-900 dark:text-red-200'
                 : toast.type === 'success'

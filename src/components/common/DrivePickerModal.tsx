@@ -93,7 +93,7 @@ export const DrivePickerModal: React.FC<DrivePickerModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <Cloud className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
@@ -104,7 +104,7 @@ export const DrivePickerModal: React.FC<DrivePickerModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -157,19 +157,19 @@ export const DrivePickerModal: React.FC<DrivePickerModalProps> = ({
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Cari nama file di Google Drive..."
-                    className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600 whitespace-nowrap"
+                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600 whitespace-nowrap"
                 >
                   Cari
                 </button>
               </form>
 
               {error && (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700 dark:bg-red-950/40 dark:text-red-300">
+                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700 dark:bg-red-950/40 dark:text-red-300">
                   {error}
                 </p>
               )}
@@ -184,7 +184,7 @@ export const DrivePickerModal: React.FC<DrivePickerModalProps> = ({
                   Tidak ada file yang ditemukan di Google Drive Anda.
                 </p>
               ) : (
-                <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                   {files
                     .filter((f) => f.mimeType !== 'application/vnd.google-apps.folder')
                     .map((file) => (
@@ -210,7 +210,7 @@ export const DrivePickerModal: React.FC<DrivePickerModalProps> = ({
                           type="button"
                           disabled={downloadingId === file.id}
                           onClick={() => handleSelectFile(file)}
-                          className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
+                          className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
                         >
                           {downloadingId === file.id ? 'Mengunduh...' : 'Gunakan File'}
                         </button>

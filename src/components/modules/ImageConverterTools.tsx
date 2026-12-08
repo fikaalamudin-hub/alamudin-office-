@@ -230,7 +230,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
       <OutputActionBar output={output} onNotify={onNotify} />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <DropZone
             accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
             multiple
@@ -242,7 +242,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
           />
 
           {previewUrl && (
-            <div className="space-y-2 rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="space-y-2 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
               <img src={previewUrl} alt="Pratinjau gambar" className="max-h-56 w-full rounded object-contain bg-slate-100 dark:bg-slate-950" />
               <p className="text-xs text-slate-500 tabular-nums">
                 {files.length} file · Dimensi awal {origDims.w}×{origDims.h}px · {formatBytes(files[0].size)}
@@ -251,7 +251,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
           )}
         </div>
 
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <ImageIcon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             <h2 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -267,7 +267,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
               <select
                 value={targetFormat}
                 onChange={(e) => setTargetFormat(e.target.value as typeof targetFormat)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="image/jpeg">JPG / JPEG</option>
                 <option value="image/png">PNG (Transparan)</option>
@@ -305,7 +305,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
                     setHeightPx(Math.round((w / origDims.w) * origDims.h));
                   }
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
 
@@ -323,7 +323,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
                     setWidthPx(Math.round((h / origDims.h) * origDims.w));
                   }
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -338,7 +338,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
               type="button"
               disabled={!files[0] || busy}
               onClick={() => void handleConvertAndResize()}
-              className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
             >
               Proses Konversi & Kompres
             </button>
@@ -346,7 +346,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
               type="button"
               disabled={files.length === 0 || busy}
               onClick={() => void handleMergeImages(true)}
-              className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700"
+              className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700"
             >
               Gambar ke PDF ({files.length})
             </button>
@@ -355,7 +355,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
                 <select
                   value={mergeLayout}
                   onChange={(e) => setMergeLayout(e.target.value as typeof mergeLayout)}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                  className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
                 >
                   <option value="vertical">Gabung Vertikal</option>
                   <option value="horizontal">Gabung Horizontal</option>
@@ -364,7 +364,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleMergeImages(false)}
-                  className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
                 >
                   Gabung Jadi 1 PNG
                 </button>
@@ -385,7 +385,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
                 type="button"
                 disabled={!files[0] || busy}
                 onClick={() => void handleOcrImage()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700"
               >
                 {busy && ocrProgress > 0 && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>{ocrProgress > 0 ? `Memindai ${ocrProgress}%` : 'Jalankan OCR Gambar'}</span>
@@ -398,7 +398,7 @@ export const ImageConverterTools: React.FC<ImageConverterToolsProps> = ({
                   rows={5}
                   value={ocrText}
                   onChange={(e) => setOcrText(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
                 />
                 <div className="flex gap-2">
                   <button

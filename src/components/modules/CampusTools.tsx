@@ -184,7 +184,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+      <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <p className="leading-relaxed">
           <strong>Komitmen Integritas Akademik:</strong> Asisten AI dilarang mengarang sumber referensi, kutipan, atau hasil penelitian fiktif. Pastikan semua daftar pustaka dan data riset berasal dari sumber terverifikasi yang Anda masukkan.
@@ -196,7 +196,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleRunCampusAi}
-          className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="flex items-center gap-2">
             <GraduationCap className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
@@ -212,7 +212,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
             <select
               value={feature}
               onChange={(e) => setFeature(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium dark:border-slate-700 dark:bg-slate-950"
             >
               {CAMPUS_FEATURES.map((f) => (
                 <option key={f} value={f}>
@@ -232,7 +232,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
                 placeholder="Misal: Metodologi Penelitian"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
               <select
                 value={citationStyle}
                 onChange={(e) => setCitationStyle(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="APA 7th Edition">APA 7th Edition</option>
                 <option value="IEEE">IEEE</option>
@@ -261,7 +261,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="Contoh: Analisis Efektivitas Sistem Informasi Keuangan Daerah"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
@@ -274,7 +274,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
               value={rawMaterial}
               onChange={(e) => setRawMaterial(e.target.value)}
               placeholder="Tempel catatan kuliah atau draf tulisan Anda..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
@@ -287,21 +287,21 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
               value={referencesInput}
               onChange={(e) => setReferencesInput(e.target.value)}
               placeholder="Masukkan penulis, tahun, judul buku/jurnal, penerbit atau tautan jurnal asli..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60 dark:bg-indigo-600"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60 dark:bg-indigo-600"
           >
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             <span>Proses Tugas Kampus</span>
           </button>
         </form>
 
-        <div className="flex flex-col space-y-3 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col space-y-3 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
               Hasil Penyusunan Akademik
@@ -314,7 +314,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
                     void navigator.clipboard.writeText(resultText);
                     onNotify('success', 'Teks Disalin');
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Salin
@@ -322,7 +322,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleExportDocx()}
-                  className="rounded-lg bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                  className="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                 >
                   Ekspor DOCX
                 </button>
@@ -330,7 +330,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleExportSlides()}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
                 >
                   <Presentation className="h-3.5 w-3.5" />
                   Jadikan Slide PPTX
@@ -343,13 +343,13 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
             value={resultText}
             onChange={(e) => setResultText(e.target.value)}
             placeholder="Kerangka makalah, rangkuman, soal latihan, atau daftar pustaka terverifikasi akan muncul di sini..."
-            className="flex-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed dark:border-slate-800 dark:bg-slate-950"
+            className="flex-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed dark:border-slate-800 dark:bg-slate-950"
           />
         </div>
       </div>
 
       {/* Research Data & Descriptive Statistics Calculator */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Calculator className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
@@ -361,7 +361,7 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
             type="button"
             disabled={!statsResult}
             onClick={() => void handleExportResearchTable()}
-            className="rounded-lg bg-[#0B1F3A] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
+            className="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
           >
             Ekspor Tabel Penelitian (.xlsx)
           </button>
@@ -374,41 +374,41 @@ export const CampusTools: React.FC<CampusToolsProps> = ({
               value={dataLabel}
               onChange={(e) => setDataLabel(e.target.value)}
               placeholder="Nama Variabel Data"
-              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
             />
             <textarea
               rows={3}
               value={numericSeriesInput}
               onChange={(e) => setNumericSeriesInput(e.target.value)}
               placeholder="Masukkan angka dipisahkan koma atau spasi..."
-              className="w-full rounded-lg border border-slate-300 p-2.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 p-2.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 md:col-span-7">
-            <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
               <p className="text-[11px] text-slate-500">Sampel (n)</p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums">{statsResult?.n ?? 0}</p>
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
               <p className="text-[11px] text-slate-500">Mean</p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums">
                 {statsResult ? statsResult.mean.toFixed(2) : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
               <p className="text-[11px] text-slate-500">Median</p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums">
                 {statsResult ? statsResult.median.toFixed(2) : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
               <p className="text-[11px] text-slate-500">Std. Deviasi</p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums">
                 {statsResult ? statsResult.stdDev.toFixed(2) : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
               <p className="text-[11px] text-slate-500">Min / Max</p>
               <p className="mt-1 font-mono text-sm font-semibold tabular-nums">
                 {statsResult ? `${statsResult.min} / ${statsResult.max}` : '-'}

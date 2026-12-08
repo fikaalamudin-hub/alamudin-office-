@@ -79,3 +79,17 @@
   width: 18px;
   flex-shrink: 0;
 }
+
+/* ===== Tampilan modern: lembut & membulat ===== */
+button:not(:disabled) { transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s, transform .1s; }
+button:not(:disabled):active { transform: scale(0.97); }
+input, select, textarea { border-radius: 0.75rem; }
+main .rounded-2xl.border, main .rounded-3xl.border {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 18px -8px rgb(15 23 42 / 0.10);
+}
+.dark main .rounded-2xl.border, .dark main .rounded-3xl.border { box-shadow: none; }
+
+/* Bar tab: satu baris, bisa digeser ke samping di HP */
+.tab-bar { display: flex; gap: 0.375rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-bar > button { flex-shrink: 0; white-space: nowrap; scroll-snap-align: center; }

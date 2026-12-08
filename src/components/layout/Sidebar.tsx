@@ -83,7 +83,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0B1F3A] text-xs font-bold text-white dark:bg-indigo-600">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-xs font-bold text-white dark:bg-indigo-600">
               AA
             </div>
             <span className="truncate font-display text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -97,7 +97,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+          className="rounded-xl p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
           aria-label="Tutup menu"
         >
           <X className="h-5 w-5" />
@@ -122,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       onSelectModule(item.id);
                       onCloseMobile();
                     }}
-                    className={`flex w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-medium transition-colors ${
+                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-colors ${
                       active
                         ? `${MODULE_COLORS[item.id as keyof typeof MODULE_COLORS]?.active ?? 'bg-indigo-600'} text-white`
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
@@ -158,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       <div className="border-t border-slate-200 p-3 dark:border-slate-800">
-        <div className="flex items-center justify-between gap-2 rounded-lg p-2 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+        <div className="flex items-center justify-between gap-2 rounded-xl p-2 hover:bg-slate-50 dark:hover:bg-slate-800/60">
           <button
             type="button"
             onClick={() => {
@@ -167,7 +167,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }}
             className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
           >
-            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-[#0B1F3A] text-white">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl bg-indigo-600 text-white">
               <img
                 src={avatarImg}
                 alt={preferences.displayName}
@@ -192,7 +192,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={onLockWorkspace}
               title="Kunci Workspace dengan PIN"
-              className="rounded-lg p-2 text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+              className="rounded-xl p-2 text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100"
             >
               <Lock className="h-4 w-4" />
             </button>
@@ -209,7 +209,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden">
+        <div className="fixed inset-0 z-[60] flex lg:hidden">
           <div
             className="fixed inset-0 bg-slate-950/50"
             onClick={onCloseMobile}

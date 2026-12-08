@@ -806,7 +806,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
   return (
     <div className="space-y-6">
       {/* Sub-tool tabs */}
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tab-bar rounded-2xl border border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900">
         {TABS.map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -815,9 +815,9 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 active
-                  ? 'bg-[#0B1F3A] text-white dark:bg-indigo-600'
+                  ? 'bg-indigo-600 text-white dark:bg-indigo-600'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -829,7 +829,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
       </div>
 
       {busy && (
-        <div className="flex items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-medium text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/40 dark:text-indigo-200">
+        <div className="flex items-center gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-medium text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/40 dark:text-indigo-200">
           <Loader2 className="h-4 w-4 animate-spin shrink-0" />
           <span>{statusMsg || 'Memproses dokumen...'}</span>
           {ocrProgress > 0 && <span className="ml-auto font-mono tabular-nums">{ocrProgress}%</span>}
@@ -840,7 +840,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
 
       {/* TAB 1: MERGE PDF */}
       {tab === 'merge' && (
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
               Gabungkan Beberapa File PDF
@@ -862,7 +862,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
 
           {mergeFiles.length > 0 && (
             <div className="space-y-3">
-              <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+              <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                 {mergeFiles.map((file, idx) => (
                   <div key={`${file.name}_${idx}`} className="flex items-center justify-between gap-3 px-4 py-2.5">
                     <div className="flex min-w-0 items-center gap-3">
@@ -921,7 +921,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                 <button
                   type="button"
                   onClick={() => setMergeFiles([])}
-                  className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Kosongkan Daftar
                 </button>
@@ -929,7 +929,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={busy || mergeFiles.length < 2}
                   onClick={handleMergePdf}
-                  className="rounded-lg bg-[#0B1F3A] px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+                  className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600 dark:hover:bg-indigo-700"
                 >
                   Gabungkan {mergeFiles.length} File PDF
                 </button>
@@ -941,7 +941,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
 
       {/* Single PDF Selector for Tabs 2..6 (except Image->PDF sub-section) */}
       {tab !== 'merge' && (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4">
             <div>
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
@@ -962,7 +962,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   setExtractedText('');
                   setRenderedImages([]);
                 }}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 Ganti PDF Lain
               </button>
@@ -985,7 +985,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
           {/* TAB 2: PAGES */}
           {tab === 'pages' && activePdf && (
             <div className="mt-4 space-y-6 border-t border-slate-200 pt-5 dark:border-slate-800">
-              <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg bg-slate-50 p-4 dark:bg-slate-950/60">
+              <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl bg-slate-50 p-4 dark:bg-slate-950/60">
                 <div className="space-y-1.5">
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Pisah / Ekstrak Rentang Halaman (misal: 1-3, 5)
@@ -995,13 +995,13 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       type="text"
                       value={splitRange}
                       onChange={(e) => setSplitRange(e.target.value)}
-                      className="w-48 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                      className="w-48 rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                     <button
                       type="button"
                       disabled={busy}
                       onClick={handleSplitRange}
-                      className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       Ekstrak Rentang
                     </button>
@@ -1012,7 +1012,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleApplyPageEdits}
-                  className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                 >
                   Simpan Perubahan Urutan, Putar & Hapus
                 </button>
@@ -1022,7 +1022,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                 {pageThumbs.map((thumb, idx) => (
                   <div
                     key={`${thumb.originalIndex}_${idx}`}
-                    className={`flex flex-col rounded-lg border p-2.5 transition-colors ${
+                    className={`flex flex-col rounded-xl border p-2.5 transition-colors ${
                       thumb.selected
                         ? 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950'
                         : 'border-red-200 bg-red-50/40 opacity-55 dark:border-red-900/50 dark:bg-red-950/20'
@@ -1105,7 +1105,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
           {/* TAB 3: COMPRESS & PROTECT / UNLOCK */}
           {tab === 'compress-lock' && (
             <div className="mt-4 grid gap-6 border-t border-slate-200 pt-5 md:grid-cols-2 dark:border-slate-800">
-              <div className="space-y-4 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <div className="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Sliders className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1131,13 +1131,13 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={!activePdf || busy}
                   onClick={handleCompressPdf}
-                  className="w-full rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
+                  className="w-full rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
                 >
                   Kompres PDF Sekarang
                 </button>
               </div>
 
-              <div className="space-y-4 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <div className="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Lock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1149,7 +1149,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   value={pdfPassword}
                   onChange={(e) => setPdfPassword(e.target.value)}
                   placeholder="Password baru (min. 4 karakter)"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
                 <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                   <label className="flex items-center gap-1.5">
@@ -1165,13 +1165,13 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={!activePdf || busy}
                   onClick={handleProtectPdf}
-                  className="w-full rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
+                  className="w-full rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
                 >
                   Enkripsi & Simpan PDF
                 </button>
               </div>
 
-              <div className="space-y-3 rounded-lg border border-slate-200 p-4 md:col-span-2 dark:border-slate-800">
+              <div className="space-y-3 rounded-xl border border-slate-200 p-4 md:col-span-2 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Unlock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1187,9 +1187,9 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                     value={unlockPassword}
                     onChange={(e) => setUnlockPassword(e.target.value)}
                     placeholder="Password PDF saat ini"
-                    className="w-60 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="w-60 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
-                  <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                  <label className="cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                     Pilih & Buka PDF Terproteksi
                     <input
                       type="file"
@@ -1219,7 +1219,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                     type="text"
                     value={watermarkText}
                     onChange={(e) => setWatermarkText(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -1270,7 +1270,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   onPointerMove={moveDraw}
                   onPointerUp={endDraw}
                   onPointerLeave={endDraw}
-                  className="w-full cursor-crosshair rounded-lg border border-slate-300 bg-white touch-none dark:border-slate-700"
+                  className="w-full cursor-crosshair rounded-xl border border-slate-300 bg-white touch-none dark:border-slate-700"
                 />
 
                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -1315,7 +1315,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleApplyAnnotations}
-                  className="rounded-lg bg-[#0B1F3A] px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                  className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                 >
                   Terapkan ke PDF & Simpan
                 </button>
@@ -1336,7 +1336,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={handlePdfToWord}
-                      className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                      className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                     >
                       PDF ke Word (.docx)
                     </button>
@@ -1344,7 +1344,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={handlePdfToExcel}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       PDF ke Excel (.xlsx)
                     </button>
@@ -1352,7 +1352,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => handlePdfToImages('jpeg')}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       PDF ke JPG (ZIP)
                     </button>
@@ -1360,7 +1360,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => handlePdfToImages('png')}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       PDF ke PNG (ZIP)
                     </button>
@@ -1371,7 +1371,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       {renderedImages.map((img) => (
                         <div
                           key={img.page}
-                          className="rounded-lg border border-slate-200 p-2 dark:border-slate-800"
+                          className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"
                         >
                           <img src={img.dataUrl} alt={`Halaman ${img.page}`} className="w-full rounded" />
                           <div className="mt-2 flex items-center justify-between text-xs">
@@ -1404,7 +1404,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   onFilesSelected={(files) => setImageFilesForPdf((prev) => [...prev, ...files])}
                 />
                 {imageFilesForPdf.length > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50 p-3 dark:bg-slate-950/60">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-950/60">
                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       {imageFilesForPdf.length} gambar siap digabung ke PDF
                     </span>
@@ -1412,7 +1412,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                       <button
                         type="button"
                         onClick={() => setImageFilesForPdf([])}
-                        className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                        className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300"
                       >
                         Reset
                       </button>
@@ -1420,7 +1420,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={handleImagesToPdf}
-                        className="rounded-lg bg-[#0B1F3A] px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                        className="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                       >
                         Buat PDF dari Gambar
                       </button>
@@ -1439,7 +1439,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleExtractText}
-                  className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                 >
                   Ekstrak Teks PDF Digital
                 </button>
@@ -1447,7 +1447,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleOcrPdf}
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   Jalankan OCR PDF Hasil Scan (Tesseract)
                 </button>
@@ -1490,7 +1490,7 @@ export const PdfToolCenter: React.FC<PdfToolCenterProps> = ({
                     value={extractedText}
                     onChange={(e) => setExtractedText(e.target.value)}
                     rows={12}
-                    className="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs leading-relaxed text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs leading-relaxed text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
                   />
                 </div>
               )}

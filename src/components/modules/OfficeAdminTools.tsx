@@ -145,15 +145,15 @@ export const OfficeAdminTools: React.FC<OfficeAdminToolsProps> = ({
     <div className="space-y-6">
       <OutputActionBar output={output} onNotify={onNotify} />
 
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tab-bar rounded-2xl border border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900">
         {(Object.keys(SECTION_CONFIG) as AdminSection[]).map((key) => (
           <button
             key={key}
             type="button"
             onClick={() => setSection(key)}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
               section === key
-                ? 'bg-[#0B1F3A] text-white dark:bg-indigo-600'
+                ? 'bg-indigo-600 text-white dark:bg-indigo-600'
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
@@ -162,7 +162,7 @@ export const OfficeAdminTools: React.FC<OfficeAdminToolsProps> = ({
         ))}
       </div>
 
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Briefcase className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
@@ -178,7 +178,7 @@ export const OfficeAdminTools: React.FC<OfficeAdminToolsProps> = ({
             <button
               type="button"
               onClick={() => updateRows([...rows, new Array(columns.length).fill('')])}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700"
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700"
             >
               <Plus className="h-3.5 w-3.5" />
               Tambah Baris
@@ -186,23 +186,23 @@ export const OfficeAdminTools: React.FC<OfficeAdminToolsProps> = ({
             <button
               type="button"
               onClick={() => void handleExport('xlsx')}
-              className="rounded-lg bg-[#0B1F3A] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+              className="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
             >
               Ekspor Excel
             </button>
             <button
               type="button"
               onClick={() => void handleExport('pdf')}
-              className="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
+              className="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
             >
               Ekspor PDF
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
           <table className="w-full text-xs">
-            <thead className="bg-[#0B1F3A] text-white">
+            <thead className="bg-indigo-600 text-white">
               <tr>
                 <th className="w-10 px-2 py-2.5 text-center font-mono">#</th>
                 {columns.map((col) => (

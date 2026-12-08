@@ -9,3 +9,9 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+// Tab yang diklik otomatis digeser ke tengah bar
+document.addEventListener('click', (e) => {
+  const btn = (e.target as HTMLElement).closest('.tab-bar > button');
+  btn?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+});

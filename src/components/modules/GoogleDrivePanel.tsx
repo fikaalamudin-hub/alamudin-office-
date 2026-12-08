@@ -147,8 +147,8 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
 
   if (!driveConnected) {
     return (
-      <div className="mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
           <Cloud className="h-6 w-6" />
         </div>
         <h2 className="mt-4 font-display text-lg font-bold text-slate-900 dark:text-slate-100">
@@ -186,7 +186,7 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
             Google Drive Terhubung
@@ -197,7 +197,7 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600">
+          <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600">
             {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CloudUpload className="h-3.5 w-3.5" />}
             <span>{uploading ? 'Mengunggah...' : 'Unggah File ke Drive'}</span>
             <input
@@ -213,7 +213,7 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
           <button
             type="button"
             onClick={() => void refreshFiles()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium hover:bg-slate-50 dark:border-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium hover:bg-slate-50 dark:border-slate-700"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Muat Ulang
@@ -221,7 +221,7 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
           <button
             type="button"
             onClick={() => void handleSignOut()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-slate-700 dark:text-red-400"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-slate-700 dark:text-red-400"
           >
             <LogOut className="h-3.5 w-3.5" />
             Putuskan
@@ -229,7 +229,7 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200 p-4 dark:border-slate-800">
           <form
             onSubmit={(e) => {
@@ -245,12 +245,12 @@ export const GoogleDrivePanel: React.FC<GoogleDrivePanelProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari file di Google Drive..."
-                className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pl-9 pr-3 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pl-9 pr-3 text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <button
               type="submit"
-              className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white dark:bg-indigo-600"
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white dark:bg-indigo-600"
             >
               Cari
             </button>

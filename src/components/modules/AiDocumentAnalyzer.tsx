@@ -208,7 +208,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
       <OutputActionBar output={output} onNotify={onNotify} />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <ScanSearch className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             <h2 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -226,7 +226,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
           />
 
           {file && (
-            <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
               <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 {file.name} · {formatBytes(file.size)}
               </p>
@@ -241,7 +241,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
           )}
 
           {/* Mandatory privacy consent */}
-          <label className="flex items-start gap-2.5 rounded-lg border border-indigo-200 bg-indigo-50/60 p-3 text-xs text-slate-800 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-slate-200">
+          <label className="flex items-start gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs text-slate-800 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-slate-200">
             <input
               type="checkbox"
               checked={userConsented}
@@ -255,7 +255,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
           </label>
         </div>
 
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <p className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
               Aksi Cepat Analisis Dokumen
@@ -271,7 +271,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
                     setOutputFormat(q.format);
                     void handleAnalyze(q.instruction, q.format);
                   }}
-                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-500 hover:bg-indigo-50/50 disabled:opacity-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-500 hover:bg-indigo-50/50 disabled:opacity-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   {q.label}
                 </button>
@@ -285,12 +285,12 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
               placeholder="Tulis instruksi analisis khusus..."
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
             <select
               value={outputFormat}
               onChange={(e) => setOutputFormat(e.target.value as typeof outputFormat)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             >
               <option value="text">Teks & Word</option>
               <option value="table_json">Tabel Excel</option>
@@ -300,7 +300,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
               type="button"
               disabled={!file || busy}
               onClick={() => void handleAnalyze()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 dark:bg-indigo-600"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
               <span>Analisis</span>
@@ -312,7 +312,7 @@ export const AiDocumentAnalyzer: React.FC<AiDocumentAnalyzerProps> = ({
             value={analysisText}
             onChange={(e) => setAnalysisText(e.target.value)}
             placeholder="Hasil analisis AI berbasis isi dokumen Anda akan muncul di sini..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed dark:border-slate-800 dark:bg-slate-950"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed dark:border-slate-800 dark:bg-slate-950"
           />
         </div>
       </div>

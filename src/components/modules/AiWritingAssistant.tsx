@@ -104,13 +104,13 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleGenerate}
-          className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
               Pengaturan Penulisan AI
             </h2>
-            <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs dark:bg-slate-800">
+            <div className="flex rounded-xl bg-slate-100 p-0.5 text-xs dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setContext('office')}
@@ -143,7 +143,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               {WRITING_MODES.map((m) => (
                 <option key={m} value={m}>
@@ -161,7 +161,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
               <select
                 value={targetLanguage}
                 onChange={(e) => setTargetLanguage(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="Inggris">Bahasa Inggris</option>
                 <option value="Indonesia">Bahasa Indonesia</option>
@@ -181,7 +181,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Contoh: Buatkan kata pengantar dan latar belakang laporan evaluasi kerja divisi administrasi..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
 
@@ -194,21 +194,21 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Tempelkan kalimat, paragraf, atau naskah mentah di sini..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
 
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60 dark:bg-indigo-600"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60 dark:bg-indigo-600"
           >
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             <span>{busy ? 'Menulis...' : 'Proses Tulisan dengan AI'}</span>
           </button>
         </form>
 
-        <div className="flex flex-col space-y-3 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col space-y-3 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
               Hasil Penulisan (Dapat Disunting Langsung)
@@ -221,7 +221,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
                     void navigator.clipboard.writeText(resultText);
                     onNotify('success', 'Teks Disalin');
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Salin
@@ -229,7 +229,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleExport('docx')}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                  className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Ekspor DOCX
@@ -237,7 +237,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleExport('pdf')}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                  className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
                 >
                   Ekspor PDF
                 </button>
@@ -250,7 +250,7 @@ export const AiWritingAssistant: React.FC<AiWritingAssistantProps> = ({
             value={resultText}
             onChange={(e) => setResultText(e.target.value)}
             placeholder="Hasil penulisan AI akan tampil di sini. Anda bebas menyunting sebelum mengekspor ke Word atau PDF."
-            className="flex-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+            className="flex-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
           />
         </div>
       </div>

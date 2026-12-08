@@ -146,7 +146,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
 
       {/* Generator from Material / PDF */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
             Ubah Materi atau PDF Jadi Slide
           </h2>
@@ -161,13 +161,13 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
             value={materialText}
             onChange={(e) => setMaterialText(e.target.value)}
             placeholder="Atau tempel catatan/materi kuliah/laporan di sini..."
-            className="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           />
           <button
             type="button"
             disabled={busy}
             onClick={() => void handleGenerateFromMaterial()}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60 dark:bg-indigo-600"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60 dark:bg-indigo-600"
           >
             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
             <span>Ubah Materi Jadi Slide Otomatis</span>
@@ -175,7 +175,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
         </div>
 
         {/* Slide Deck Settings & Live Preview */}
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
@@ -185,7 +185,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
                 type="text"
                 value={deckTitle}
                 onChange={(e) => setDeckTitle(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -195,7 +195,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
               <select
                 value={theme}
                 onChange={(e) => setTheme(e.target.value as typeof theme)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="navy">Navy Executive</option>
                 <option value="clean">Minimal Putih</option>
@@ -206,8 +206,8 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
           </div>
 
           {/* 16:9 Live Preview */}
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs dark:border-slate-700">
-            <div className="bg-[#0B1F3A] px-5 py-3 text-white">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-700">
+            <div className="bg-indigo-600 px-5 py-3 text-white">
               <p className="font-display text-sm font-bold">
                 {activeIdx + 1}. {activeSlide?.title}
               </p>
@@ -235,7 +235,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={() => void handleExport('pptx')}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
               >
                 <Presentation className="h-4 w-4" />
                 <span>Ekspor PPTX</span>
@@ -244,7 +244,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={() => void handleExport('pdf')}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
               >
                 Ekspor PDF
               </button>
@@ -254,7 +254,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
       </div>
 
       {/* Slide List & Editor */}
-      <div className="grid gap-6 rounded-xl border border-slate-200 bg-white p-5 lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
+      <div className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-5 lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
         <div className="space-y-2 lg:col-span-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300">Daftar Slide</h3>
@@ -275,7 +275,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
             {slides.map((s, idx) => (
               <div
                 key={idx}
-                className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${
                   idx === activeIdx
                     ? 'border-indigo-600 bg-indigo-50/70 font-semibold text-slate-900 dark:border-indigo-500 dark:bg-indigo-950/30 dark:text-slate-100'
                     : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -319,7 +319,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
                   const val = e.target.value;
                   setSlides((prev) => prev.map((s, i) => (i === activeIdx ? { ...s, title: val } : s)));
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -332,7 +332,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
                   const val = e.target.value as 'bullets' | 'two-column';
                   setSlides((prev) => prev.map((s, i) => (i === activeIdx ? { ...s, layout: val } : s)));
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="bullets">1 Kolom Poin</option>
                 <option value="two-column">2 Kolom Sejajar</option>
@@ -351,7 +351,7 @@ export const PowerPointTools: React.FC<PowerPointToolsProps> = ({
                 const bullets = e.target.value.split(/\r?\n/);
                 setSlides((prev) => prev.map((s, i) => (i === activeIdx ? { ...s, bullets } : s)));
               }}
-              className="mt-1 w-full rounded-lg border border-slate-300 p-3 text-xs leading-relaxed dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-slate-300 p-3 text-xs leading-relaxed dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
         </div>

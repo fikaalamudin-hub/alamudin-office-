@@ -68,14 +68,14 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSaveGeneral}
-          className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="flex items-center gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
             <img
               src={avatarImg}
               alt={form.displayName}
               referrerPolicy="no-referrer"
-              className="h-14 w-14 rounded-xl object-cover bg-slate-200"
+              className="h-14 w-14 rounded-2xl object-cover bg-slate-200"
             />
             <div>
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
@@ -96,7 +96,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 type="text"
                 value={form.displayName}
                 onChange={(e) => setForm({ ...form, displayName: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -107,7 +107,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 type="text"
                 value={form.roleLabel}
                 onChange={(e) => setForm({ ...form, roleLabel: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -118,7 +118,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 type="text"
                 value={form.institution}
                 onChange={(e) => setForm({ ...form, institution: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -128,7 +128,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               <select
                 value={form.preferredModel}
                 onChange={(e) => setForm({ ...form, preferredModel: e.target.value as AiModelId })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="gemini-4-hydrogen">Gemini 4 Flash (Standar Seimbang)</option>
                 <option value="gemini-3.1-flash-lite">Gemini Flash Lite (Cepat & Hemat Kuota)</option>
@@ -150,7 +150,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 })
               }
               placeholder="Nama Instansi / Perusahaan"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
             <input
               type="text"
@@ -162,7 +162,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 })
               }
               placeholder="Alamat Lengkap"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
             <input
               type="text"
@@ -174,7 +174,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 })
               }
               placeholder="Telepon & Email"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
@@ -186,7 +186,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               <select
                 value={form.theme}
                 onChange={(e) => setForm({ ...form, theme: e.target.value as 'light' | 'dark' })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="light">Mode Terang (Putih & Navy)</option>
                 <option value="dark">Mode Gelap (Slate & Biru)</option>
@@ -199,7 +199,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               <select
                 value={form.autoCleanupDays}
                 onChange={(e) => setForm({ ...form, autoCleanupDays: Number(e.target.value) })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value={1}>Setiap 1 Hari</option>
                 <option value={7}>Setiap 7 Hari</option>
@@ -212,7 +212,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
             >
               <Save className="h-4 w-4" />
               <span>Simpan Preferensi</span>
@@ -224,7 +224,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         <div className="space-y-5 lg:col-span-5">
           <form
             onSubmit={handleSetPin}
-            className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
@@ -244,7 +244,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               value={newPin}
               onChange={(e) => setNewPin(e.target.value)}
               placeholder="PIN baru (min. 4 digit)"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
             />
             <input
               type="password"
@@ -252,12 +252,12 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               value={confirmPin}
               onChange={(e) => setConfirmPin(e.target.value)}
               placeholder="Ulangi PIN baru"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
             />
             <div className="flex flex-wrap gap-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:bg-indigo-600"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>{form.pinEnabled ? 'Perbarui PIN' : 'Aktifkan PIN'}</span>
@@ -266,7 +266,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 <button
                   type="button"
                   onClick={handleDisablePin}
-                  className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-slate-700 dark:text-red-400"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-slate-700 dark:text-red-400"
                 >
                   Nonaktifkan PIN
                 </button>
@@ -274,7 +274,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             </div>
           </form>
 
-          <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
               Privasi & Penyimpanan Sementara
             </h3>
@@ -284,7 +284,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             <button
               type="button"
               onClick={() => setConfirmClearOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Hapus Seluruh File Sementara & Riwayat</span>
